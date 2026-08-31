@@ -103,11 +103,11 @@ class CoboltLaser:
     def _classify_(self):
         """Classifies the laser into probler subclass depending on laser type"""
         try:
-            if re.search("-06-.*-(1\d{3})(|-C)$", self.modelnumber):
+            if re.search(r"-06-.*-(1\d{3})(|-C)$", self.modelnumber):
                 self.__class__ = Cobolt06
-            elif re.search("-06-0.*(|-C)$", self.modelnumber):
+            elif re.search(r"-06-0.*(|-C)$", self.modelnumber):
                 self.__class__ = Cobolt06MLD
-            elif re.search("-06-(5|9).*-(\d{3})(|-C)$", self.modelnumber):
+            elif re.search(r"-06-(5|9).*-(\d{3})(|-C)$", self.modelnumber):
                 self.__class__ = Cobolt06DPL
         except:
             pass
